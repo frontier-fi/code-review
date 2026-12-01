@@ -3477,6 +3477,22 @@
       "canUseBufferForSwaps": true,
       "useUnderlyingForAddRemove": true,
       "useWrappedForAddRemove": true
+    },
+    "0x7e4408Ef7091260882483EE104A164b8f05AA594": {
+      "asset": "0xa8ddb5Cd96b5222AFe198316E9A57CAA642850D5",
+      "name": "EVKVaultewNVDAx-1Erc4626Vault",
+      "summary": "safe",
+      "review": "./EVKVaultewNVDAx-1Erc4626VaultReview5ad5.md",
+      "warnings": [],
+      "upgradeableComponents": [
+        {
+          "entrypoint": "0x7e4408Ef7091260882483EE104A164b8f05AA594",
+          "implementationReviewed": "0xef17750d3a162e28a302e266c474ff8989d60ecd"
+        }
+      ],
+      "canUseBufferForSwaps": true,
+      "useUnderlyingForAddRemove": true,
+      "useWrappedForAddRemove": true
     }
   }
 }

@@ -4786,6 +4786,20 @@
       "warnings": [],
       "factory": "0xb0334C5287Bfb15A8C9464898CDB0248ED176332",
       "upgradeableComponents": []
+    },
+    "0x5aa2b34fc12b7240742b1f5d82e06692f9c6fa69": {
+      "asset": "0x7e4408Ef7091260882483EE104A164b8f05AA594",
+      "name": "EVKVaultewNVDAx-1RateProvider",
+      "summary": "safe",
+      "review": "./EVKVaultewNVDAx-1RateProviderReviewa70e.md",
+      "warnings": [],
+      "factory": "0xb0334C5287Bfb15A8C9464898CDB0248ED176332",
+      "upgradeableComponents": [
+        {
+          "entrypoint": "0x7e4408ef7091260882483ee104a164b8f05aa594",
+          "implementationReviewed": "0xef17750d3a162e28a302e266c474ff8989d60ecd"
+        }
+      ]
     }
   }
 }
