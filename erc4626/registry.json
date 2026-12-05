@@ -3332,7 +3332,7 @@
           "implementationReviewed": "0xbd940fc427878eaa998f0713a16fed1cb5e892b1"
         }
       ],
-      "canUseBufferForSwaps": false,
+      "canUseBufferForSwaps": true,
       "useUnderlyingForAddRemove": true,
       "useWrappedForAddRemove": true
     },
