@@ -1363,6 +1363,26 @@
       "warnings": [],
       "factory": "0x0A973B6DB16C2ded41dC91691Cc347BEb0e2442B",
       "upgradeableComponents": []
+    },
+    "0xa0002AA3f553859CcA9aa0E0De97538E3f4C4284": {
+      "asset": "0x4200000000000000000000000000000000000006",
+      "name": "ChainlinkWrappedEtherRateProvider",
+      "summary": "safe",
+      "review": "./ChainlinkWrappedEtherRateProviderReviewa01c.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0x0A973B6DB16C2ded41dC91691Cc347BEb0e2442B",
+      "upgradeableComponents": []
+    },
+    "0x7508973423Ee612fFB9C5A29b552d14335A8498f": {
+      "asset": "0x4200000000000000000000000000000000000006",
+      "name": "DynamicWrappedEtherRateProvider",
+      "summary": "safe",
+      "review": "./DynamicWrappedEtherRateProviderReview9477.md",
+      "warnings": [],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
+      "upgradeableComponents": []
     }
   },
   "ethereum": {
