@@ -1380,7 +1380,9 @@
       "name": "DynamicWrappedEtherRateProvider",
       "summary": "safe",
       "review": "./DynamicWrappedEtherRateProviderReview9477.md",
-      "warnings": [],
+      "warnings": [
+        "market-rate"
+      ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
     }
@@ -3168,7 +3170,9 @@
       "name": "DynamicWrappedEtherSepoliaRateProvider",
       "summary": "safe",
       "review": "./DynamicWrappedEtherSepoliaRateProviderReview177c.md",
-      "warnings": [],
+      "warnings": [
+        "market-rate"
+      ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
     }
@@ -4832,13 +4836,24 @@
     },
     "0xc7B305E51Bd4144ffaD2705C1Fe8C3b2B7A21232": {
       "asset": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
-      "name": "WrappedSP500xStockRateProvider",
+      "name": "ChainlinkWrappedSP500xStockRateProvider",
       "summary": "safe",
-      "review": "./WrappedSP500xStockRateProviderReview24bf.md",
+      "review": "./ChainlinkWrappedSP500xStockRateProviderReview24bf.md",
       "warnings": [
         "market-rate"
       ],
       "factory": "0x138D9E0d0Cc4906C4cD865b38c9340A5CeDD9850",
+      "upgradeableComponents": []
+    },
+    "0x7508973423Ee612fFB9C5A29b552d14335A8498f": {
+      "asset": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+      "name": "DynamicWrappedSP500xStockRateProvider",
+      "summary": "safe",
+      "review": "./DynamicWrappedSP500xStockRateProviderReview0737.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
     }
   }
