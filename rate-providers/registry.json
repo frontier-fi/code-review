@@ -4845,7 +4845,7 @@
       "factory": "0x138D9E0d0Cc4906C4cD865b38c9340A5CeDD9850",
       "upgradeableComponents": []
     },
-    "0x7508973423Ee612fFB9C5A29b552d14335A8498f": {
+    "0xD44eE0eEb93Db6bCc2EAB1a726aD9932c58c0D8D": {
       "asset": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
       "name": "DynamicWrappedSP500xStockRateProvider",
       "summary": "safe",
