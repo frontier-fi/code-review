@@ -1385,6 +1385,17 @@
       ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
+    },
+    "0xD44eE0eEb93Db6bCc2EAB1a726aD9932c58c0D8D": {
+      "asset": "0x729F75Aff28c726e32403e80cef2aFb518CFbfa7",
+      "name": "DynamicWrappedAaveBaseEURCRateProvider",
+      "summary": "safe",
+      "review": "./DynamicWrappedAaveBaseEURCRateProviderReview943e.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
+      "upgradeableComponents": []
     }
   },
   "ethereum": {
