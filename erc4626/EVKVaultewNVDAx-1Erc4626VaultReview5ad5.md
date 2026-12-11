@@ -15,7 +15,7 @@ ERC-4626 lending vaults with borrow support,hooks,caps,governance,and configurab
 ## Review Checklist: Bare Minimum Compatibility
 Each of the items below represents an absolute requirement for the Rate Provider. If any of these is unchecked, the Rate Provider is unfit to use.
 
-- [x] Tests based on the [balancer-v3-monorepo](https://github.com/balancer/balancer-v3-monorepo/tree/main/pkg/vault/test/foundry/fork) pass for the given ERC4626 vaults, which can be found [here](https://github.com/balancer/balancer-v3-erc4626-tests/tree/main/test).
+- [x] Tests based on the [balancer-v3-monorepo](https://github.com/balancer/balancer-v3-monorepo/tree/main/pkg/vault/test/foundry/fork) pass for the given ERC4626 vaults, which can be found [here](https://github.com/frontier-fi/code-review/tree/main/erc4626-tests/test).
 - [x] The required Vault implements the required operational ERC4626 Interface
 
 ### Administrative Privileges
@@ -59,7 +59,7 @@ Functions that look like admin actions (check who can call them and what they ch
 
 ## Conclusion
 **Summary judgment: USABLE**
-Passing fork tests can be found at https://github.com/frontier-fi/balancer-v3-erc4626-tests/pull/1.
+Passing fork tests can be found at https://github.com/frontier-fi/code-review/blob/main/erc4626-tests/test/monad/ERC4626MonadEulerWNVDAx.t.sol.
 
 ** upgradeable in this context means that:
 - The contract is a proxy contract with an implementation sourced from Etherscan.
