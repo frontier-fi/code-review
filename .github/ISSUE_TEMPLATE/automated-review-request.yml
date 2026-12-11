@@ -92,7 +92,7 @@ body:
     attributes:
       label: Link to passing fork tests
       description: Please provide a link to the fork tests that pass for the ERC4626 vault
-      placeholder: https://github.com/balancer/balancer-v3-erc4626-tests/blob/main/test/mainnet/ERC4626MainnetAaveUSDe.t.sol
+      placeholder: https://github.com/frontier-fi/code-review/blob/main/erc4626-tests/test/monad/ERC4626MonadEulerWNVDAx.t.sol
   - type: checkboxes
     id: terms
     attributes:

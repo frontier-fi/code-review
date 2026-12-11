@@ -97,6 +97,9 @@ The following scripts are available in the package.json file:
 - **`npm run lint`**: Lints the registry.
 - **`npm run write-review`**: Generates the rate-provider review.
 - **`npm run backfill-factories`**: Fills in the `factory` field of registry entries created by a known factory.
+- **`npm run setup:erc4626`**: Installs Solidity dependencies (`forge-std`, `@openzeppelin/contracts`) for the ERC4626 fork tests via Soldeer.
+- **`npm run build:erc4626`**: Compiles the ERC4626 Foundry fork test suite.
+- **`npm run test:erc4626`**: Runs the ERC4626 Foundry fork tests (automatically loads `.env` from the repo root).
 
 ---
 
@@ -154,3 +157,27 @@ Before the review is finalized, the user is expected to:
 - Add context about the rate provider in the generated markdown file.
 - Include audit reports (if available).
 - Optionally rename the review file and update the `name` and `review` fields in the registry.
+
+---
+
+## ERC4626 Fork Tests
+
+Foundry fork tests in `erc4626-tests/` verify that an ERC4626 wrapper is compatible with Frontier's `Vault` (`0xFF00009C1A83Ec25434522ef355b99e9a70000FF`) and `BufferRouter` (`0xf921Cc4B31417eED5FD1B82B15B8b5549b605630`): exact-in/exact-out compliance, rounding bounds, zero unexpected deposit/withdraw fees, non-zero `max*` limits for the Vault, and buffer initialize/add/remove flows.
+
+### Setup & Running
+
+1. Install [Foundry](https://book.getfoundry.sh/getting-started/installation) and Solidity dependencies:
+   ```sh
+   npm run setup:erc4626
+   ```
+2. Set `DRPC_API_KEY` in `.env` (or override a single chain with `MAINNET_RPC_URL`, `BASE_RPC_URL`, `MONAD_RPC_URL`, or `SEPOLIA_RPC_URL`).
+3. Run a test contract:
+   ```sh
+   npm run test:erc4626 -- --mc ERC4626MonadEulerWNVDAxTest -vvv
+   ```
+
+### Adding a New Wrapper Test
+
+1. Add a `.t.sol` file under `erc4626-tests/test/<chain>/` (supported chains: `mainnet`, `base`, `monad`, `sepolia`) inheriting `ERC4626WrapperBaseTest`.
+2. Implement `_setupFork()` (`network` and a `blockNumber` where Frontier's Vault/BufferRouter are deployed and the wrapper's buffer is not yet initialized) and `_setUpForkTestVariables()` (`wrapper`, `underlyingDonor` holding at least `3 * amountToDonate` at that block, and `amountToDonate`).
+3. Open a PR — `.github/workflows/erc4626-fork-tests.yml` automatically builds and runs any added or modified `.t.sol` fork tests.
