@@ -108,10 +108,7 @@ abstract contract ERC4626WrapperBaseTest is Test {
 
     function setUp() public virtual {
         ForkState memory forkState = _setupFork();
-        string memory rpcUrl;
-        (forkState, rpcUrl) = _configureNetwork(forkState);
-
-        vm.createSelectFork({ blockNumber: forkState.blockNumber, urlOrAlias: rpcUrl });
+        _selectFork(forkState);
 
         // Read the buffer minimum from the deployed vault so fuzz bounds always track the live contract.
         _bufferMinimumTotalSupply = vault.getBufferMinimumTotalSupply();
@@ -551,29 +548,34 @@ abstract contract ERC4626WrapperBaseTest is Test {
         vm.stopPrank();
     }
 
-    function _configureNetwork(ForkState memory forkState) private returns (ForkState memory, string memory rpcUrl) {
+    function _selectFork(ForkState memory forkState) private {
         permit2 = _PERMIT2;
         bufferRouter = _BUFFER_ROUTER;
         vault = _VAULT;
 
+        uint256 expectedChainId;
+        uint256 defaultBlock;
         string memory overrideVar;
         string memory drpcSlug;
-        uint256 defaultBlock;
 
         // Default blocks are right after Frontier's Vault + BufferRouter deployment on each chain.
         if (_compareStrings(forkState.network, "mainnet")) {
+            expectedChainId = 1;
             defaultBlock = 26444061;
             overrideVar = "MAINNET_RPC_URL";
             drpcSlug = "ethereum";
         } else if (_compareStrings(forkState.network, "base")) {
+            expectedChainId = 8453;
             defaultBlock = 56624231;
             overrideVar = "BASE_RPC_URL";
             drpcSlug = "base";
         } else if (_compareStrings(forkState.network, "monad")) {
+            expectedChainId = 143;
             defaultBlock = 124805580;
             overrideVar = "MONAD_RPC_URL";
             drpcSlug = "monad";
         } else if (_compareStrings(forkState.network, "sepolia")) {
+            expectedChainId = 11155111;
             defaultBlock = 11963278;
             overrideVar = "SEPOLIA_RPC_URL";
             drpcSlug = "sepolia";
@@ -585,19 +587,28 @@ abstract contract ERC4626WrapperBaseTest is Test {
             forkState.blockNumber = defaultBlock;
         }
 
-        string memory explicitUrl = vm.envOr(overrideVar, string(""));
-        if (bytes(explicitUrl).length > 0) {
-            rpcUrl = explicitUrl;
-        } else {
+        // If Forge already has an active fork (e.g. via `--rpc-url` / `--fork-url`), verify the chain and
+        // roll it to the test's pinned block so callers don't also need RPC env vars set.
+        try vm.activeFork() returns (uint256) {
+            require(
+                block.chainid == expectedChainId,
+                string.concat("Active fork chainId does not match forkState.network (", forkState.network, ")")
+            );
+            vm.rollFork(forkState.blockNumber);
+            return;
+        } catch {}
+
+        string memory rpcUrl = vm.envOr(overrideVar, string(""));
+        if (bytes(rpcUrl).length == 0) {
             string memory drpcKey = vm.envOr("DRPC_API_KEY", string(""));
             require(
                 bytes(drpcKey).length > 0,
-                string.concat("Missing RPC config: set DRPC_API_KEY or ", overrideVar, " in .env")
+                string.concat("Missing RPC config: pass --rpc-url or set DRPC_API_KEY / ", overrideVar, " in .env")
             );
             rpcUrl = string.concat("https://lb.drpc.live/", drpcSlug, "/", drpcKey);
         }
 
-        return (forkState, rpcUrl);
+        vm.createSelectFork({ blockNumber: forkState.blockNumber, urlOrAlias: rpcUrl });
     }
 
     function _compareStrings(string memory a, string memory b) private pure returns (bool) {
