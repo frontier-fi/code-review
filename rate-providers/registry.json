@@ -4866,6 +4866,28 @@
       ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
+    },
+    "0x4fC8f9916784bbeA3E9475a7d3a3D40cf1e03089": {
+      "asset": "0x3bd359C1119dA7Da1D913D1C4D2B7c461115433A",
+      "name": "ChainlinkWrappedMONRateProvider",
+      "summary": "safe",
+      "review": "./ChainlinkWrappedMONRateProviderReviewffa8.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0x138D9E0d0Cc4906C4cD865b38c9340A5CeDD9850",
+      "upgradeableComponents": []
+    },
+    "0x40b6c8a32Fd5C3a14f8Cc3A4A6DacB48960b2883": {
+      "asset": "0x3bd359C1119dA7Da1D913D1C4D2B7c461115433A",
+      "name": "DynamicWrappedMONRateProvider",
+      "summary": "safe",
+      "review": "./DynamicWrappedMONRateProviderReview9d4f.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
+      "upgradeableComponents": []
     }
   }
 }
