@@ -2487,6 +2487,24 @@
           "implementationReviewed": "0xfe89fd96f270ac3c0f11921af0390dbb1340f704"
         }
       ]
+    },
+    "0xf46868d24b8293F4152D868fC4A2acb29A8E4251": {
+      "asset": "0x056B269Eb1f75477a8666ae8C7fE01b64dD55eCc",
+      "name": "USD3RateProvider",
+      "summary": "safe",
+      "review": "./USD3RateProviderReviewb652.md",
+      "warnings": [],
+      "factory": "0xFC541f8d8c5e907E236C8931F0Df9F58e0C259Ec",
+      "upgradeableComponents": [
+        {
+          "entrypoint": "0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc",
+          "implementationReviewed": "0xd1f1c3f485063712873285bf4ef25ab068f13893"
+        },
+        {
+          "entrypoint": "0xd1f1c3f485063712873285bf4ef25ab068f13893",
+          "implementationReviewed": "0xd377919fa87120584b21279a491f82d5265a139c"
+        }
+      ]
     }
   },
   "fantom": {},
