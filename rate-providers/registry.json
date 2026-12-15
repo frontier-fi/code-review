@@ -4906,6 +4906,28 @@
       ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
+    },
+    "0xD35333028b92552Cc49ef132B88D8f480988E9Da": {
+      "asset": "0x6215a58ed045d71F2561AaAbe54f4C885C522998",
+      "name": "ManualUpdateWrappedSKhynixxStockRateProvider",
+      "summary": "safe",
+      "review": "./ManualUpdateWrappedSKhynixxStockRateProviderReviewbe9f.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0x8cB39C3D00459fAa738b80F59330151AA797500b",
+      "upgradeableComponents": []
+    },
+    "0x5D89475bcC793A59087FdA2959d573460ba2bad4": {
+      "asset": "0x6215a58ed045d71F2561AaAbe54f4C885C522998",
+      "name": "DynamicWrappedSKhynixxStockRateProvider",
+      "summary": "safe",
+      "review": "./DynamicWrappedSKhynixxStockRateProviderReview1de6.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
+      "upgradeableComponents": []
     }
   }
 }
