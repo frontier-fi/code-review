@@ -27,6 +27,9 @@ Each of the items below represents an absolute requirement for the Rate Provider
 ### Common Manipulation Vectors
 - [ ] The Rate Provider is susceptible to donation attacks (detected by simulating a direct transfer; see Automated Security Checks).
 
+### Rate Behavior
+- [x] \`getRate\` can decrease over time (e.g., credit-backed vault, bad-debt/slashing exposure, or non-monotonic NAV). If checked, ensure the \`non-monotonic\` warning is set in \`rate-providers/registry.json\` so pools disable \`paysYieldFees\`.
+
 ## Automated Security Checks
 These checks run automatically and rely on heuristics. A finding means "look here"; no finding is not proof of safety.
 
