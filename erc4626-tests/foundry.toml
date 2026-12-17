@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = ["dependencies"]
+optimizer = true
+optimizer_runs = 999
+solc_version = "0.8.26"
+auto_detect_solc = false
+evm_version = "cancun"
+ignored_error_codes = [2394, 5574, 3860] # Transient storage, code size
+remappings = [
+    "@openzeppelin/contracts/=dependencies/@openzeppelin-contracts-5.1.0/",
+    "forge-std/=dependencies/forge-std-1.9.6/src/",
+]
+
+[fuzz]
+runs = 1000
+max_test_rejects = 60000
+
+[soldeer]
+remappings_generate = false
+remappings_regenerate = false
+remappings_version = false
+remappings_location = "config"
+
+[dependencies]
+forge-std = "1.9.6"
+"@openzeppelin-contracts" = "5.1.0"

@@ -28,3 +28,8 @@ python/venv/
 
 # notes
 OVERVIEW.md
+
+# Foundry ERC4626 fork tests
+erc4626-tests/dependencies/
+erc4626-tests/out/
+erc4626-tests/cache/

@@ -1,0 +1,158 @@
+name: ERC4626 fork tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'erc4626-tests/**'
+      - 'scripts/run-erc4626-tests.js'
+      - '.github/workflows/erc4626-fork-tests.yml'
+  workflow_dispatch:
+    inputs:
+      match_contract:
+        description: 'Optional forge --match-contract filter (runs all tests if empty)'
+        required: false
+        default: ''
+
+concurrency:
+  group: erc4626-fork-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  erc4626-fork-tests:
+    name: ERC4626 fork tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine ERC4626 test scope
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MATCH_CONTRACT: ${{ github.event.inputs.match_contract }}
+        run: |
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${MATCH_CONTRACT}" ]; then
+            echo "build=true" >> "${GITHUB_OUTPUT}"
+            echo "run_mode=contract" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if [ "${EVENT_NAME}" != "pull_request" ]; then
+            echo "build=true" >> "${GITHUB_OUTPUT}"
+            echo "run_mode=all" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          ALL_CHANGED=$(git diff --name-only "${BASE_SHA}...${HEAD_SHA}" -- 'erc4626-tests/**' 'scripts/run-erc4626-tests.js' '.github/workflows/erc4626-fork-tests.yml')
+          if [ -z "${ALL_CHANGED}" ]; then
+            echo "No ERC4626 fork test files changed; skipping Foundry build and fork tests."
+            echo "build=false" >> "${GITHUB_OUTPUT}"
+            echo "run_mode=none" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          echo "build=true" >> "${GITHUB_OUTPUT}"
+
+          CHANGED=$(git diff --name-only --diff-filter=AMR "${BASE_SHA}...${HEAD_SHA}" -- 'erc4626-tests/**' 'scripts/run-erc4626-tests.js' '.github/workflows/erc4626-fork-tests.yml')
+          if echo "${CHANGED}" | grep -Eq '^(erc4626-tests/(foundry\.toml|soldeer\.lock|test/ERC4626WrapperBase\.t\.sol)|scripts/run-erc4626-tests\.js|\.github/workflows/erc4626-fork-tests\.yml)$'; then
+            echo "run_mode=all" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          TEST_FILES=$(echo "${CHANGED}" | grep -E '^erc4626-tests/test/.+\.t\.sol$' || true)
+          if [ -z "${TEST_FILES}" ]; then
+            echo "No ERC4626 test files added or modified; build-only verification."
+            echo "run_mode=none" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          echo "run_mode=files" >> "${GITHUB_OUTPUT}"
+          {
+            echo "test_files<<EOF"
+            echo "${TEST_FILES}"
+            echo "EOF"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Install Foundry
+        if: steps.scope.outputs.build == 'true'
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Restore Solidity dependencies cache
+        if: steps.scope.outputs.build == 'true'
+        uses: actions/cache@v4
+        with:
+          path: erc4626-tests/dependencies
+          key: soldeer-${{ runner.os }}-${{ hashFiles('erc4626-tests/soldeer.lock') }}
+
+      - name: Install Solidity dependencies
+        if: steps.scope.outputs.build == 'true'
+        run: cd erc4626-tests && forge soldeer install
+
+      - name: Build ERC4626 fork tests
+        if: steps.scope.outputs.build == 'true'
+        run: forge build --root erc4626-tests
+
+      - name: Restore Foundry RPC cache
+        id: cache-rpc-restore
+        if: steps.scope.outputs.run_mode != 'none'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.foundry/cache/rpc/**
+          key: forge-rpc-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            forge-rpc-
+
+      - name: Run fork tests
+        id: run-tests
+        if: steps.scope.outputs.run_mode != 'none'
+        env:
+          DRPC_API_KEY: ${{ secrets.DRPC_API_KEY }}
+          RUN_MODE: ${{ steps.scope.outputs.run_mode }}
+          TEST_FILES: ${{ steps.scope.outputs.test_files }}
+          MATCH_CONTRACT: ${{ github.event.inputs.match_contract }}
+        run: |
+          if [ -z "${DRPC_API_KEY}" ]; then
+            echo "::error::DRPC_API_KEY is unavailable (e.g. fork PR); live ERC4626 fork tests did not run. A maintainer must run them locally or from an in-repo branch before merging."
+            exit 1
+          fi
+
+          echo "ran=true" >> "${GITHUB_OUTPUT}"
+
+          RUNNER_ARGS=(
+            -vvv
+            --fork-retries 10
+            --fork-retry-backoff 5
+            --threads 1
+            --compute-units-per-second 50
+          )
+
+          if [ "${RUN_MODE}" = "contract" ]; then
+            node scripts/run-erc4626-tests.js "${RUNNER_ARGS[@]}" --match-contract "${MATCH_CONTRACT}"
+          elif [ "${RUN_MODE}" = "files" ]; then
+            while IFS= read -r file; do
+              [ -z "${file}" ] && continue
+              rel="${file#erc4626-tests/}"
+              echo "Running fork test: ${rel}"
+              node scripts/run-erc4626-tests.js "${RUNNER_ARGS[@]}" --match-path "${rel}"
+            done <<< "${TEST_FILES}"
+          else
+            echo "Running full ERC4626 fork test suite."
+            node scripts/run-erc4626-tests.js "${RUNNER_ARGS[@]}"
+          fi
+
+      - name: Save Foundry RPC cache
+        if: always() && steps.run-tests.outputs.ran == 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.cache-rpc-restore.outputs.cache-primary-key }}
+          path: ~/.foundry/cache/rpc/**
