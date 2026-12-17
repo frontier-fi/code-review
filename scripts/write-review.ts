@@ -27,14 +27,7 @@ async function main() {
             alias: 'n',
             type: 'string',
             description: 'The network the rate provider is deployed on',
-            choices: [
-                'base',
-                'mainnet',
-                'arbitrum',
-                'avalanche',
-                'monad',
-                'sepolia',
-            ],
+            choices: ['base', 'mainnet', 'arbitrum', 'avalanche', 'monad', 'sepolia'],
             demandOption: true,
         })
         .option('rateProviderAsset', {
@@ -48,6 +41,17 @@ async function main() {
             type: 'string',
             description: 'The custom RPC URL to use for the network',
             demandOption: true,
+        })
+        .option('marketRate', {
+            type: 'boolean',
+            default: false,
+            description: 'Flag the rate provider with the "market-rate" warning',
+        })
+        .option('nonMonotonic', {
+            type: 'boolean',
+            default: false,
+            description:
+                'Flag the rate provider with the "non-monotonic" warning (rate can decrease, e.g., credit-backed vault)',
         }).argv
 
     // Map network name to Chain object
@@ -91,7 +95,18 @@ async function main() {
               throw new Error(`Invalid rateProviderAsset: ${argv.rateProviderAsset}. It must start with "0x".`)
           })()
 
-    await writeReviewAndUpdateRegistry(rateProviderAddress, network, rateProviderAsset, argv.rpcUrl)
+    await writeReviewAndUpdateRegistry(
+        rateProviderAddress,
+        network,
+        rateProviderAsset,
+        argv.rpcUrl,
+        undefined,
+        undefined,
+        {
+            isMarketRate: argv.marketRate,
+            isNonMonotonic: argv.nonMonotonic,
+        },
+    )
 }
 
 main().catch((error) => {

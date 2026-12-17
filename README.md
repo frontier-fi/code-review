@@ -108,8 +108,12 @@ This script generates a review for a specified rate provider. It fetches the nec
 
 #### Usage:
 ```sh
-npm run write-review -- --rateProviderAddress <address> --network <network> --rateProviderAsset <asset> --rpcUrl <rpcUrl>
+npm run write-review -- --rateProviderAddress <address> --network <network> --rateProviderAsset <asset> --rpcUrl <rpcUrl> [--marketRate] [--nonMonotonic]
 ```
+
+Optional flags:
+- `--marketRate`: Adds the `market-rate` warning when `getRate()` reports a market/oracle price in another unit rather than token yield.
+- `--nonMonotonic`: Adds the `non-monotonic` warning when `getRate()` can decrease over time (e.g., credit-backed vaults, bad-debt/slashing risk, or non-monotonic NAV).
 
 #### Example:
 ```sh
@@ -149,8 +153,18 @@ The `write-review` script does the following:
 2. Generates a markdown review report.
 3. Runs automated security checks (`src/checks/`) and adds them to the report: who controls each contract in the `getRate` path, oracle feeds and their staleness, AMM spot-price reads, unverified contracts, contract age, and risks of the pooled token. A detected oracle adds the `market-rate` warning; an unverified contract in the call path makes the review `UNUSABLE`.
 
+### Registry Warnings
+
+| Warning | Meaning |
+|---|---|
+| `market-rate` | Rate provider reports an external market/oracle price in another unit rather than token yield. |
+| `non-monotonic` | `getRate()` can decrease over time (e.g., credit-backed vaults, bad-debt/slashing risk, or non-monotonic NAV) so downstream pool creation disables `paysYieldFees`. |
+| `donation` | Simulated direct asset/native transfer moved `getRate()`. |
+| `eoaUpgradeable` | A contract in the `getRate()` call path can be upgraded by a single key (EOA or 1-of-n Safe). |
+
 ### Post-Script Actions:
 Before the review is finalized, the user is expected to:
 - Add context about the rate provider in the generated markdown file.
 - Include audit reports (if available).
+- Verify whether `getRate()` can decrease over time (e.g., credit-backed vault or drawdown exposure) and ensure the `non-monotonic` warning is set in `rate-providers/registry.json` if so.
 - Optionally rename the review file and update the `name` and `review` fields in the registry.
