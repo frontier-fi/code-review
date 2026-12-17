@@ -1,6 +1,7 @@
 import * as dotenv from 'dotenv'
 import fs from 'fs'
 import { writeReviewAndUpdateRegistry as writeERC4626ReviewAndUpdateRegistry } from '../src/utils/write-erc4626-review'
+import { extractIssueWarnings } from '../src/utils/warnings'
 import { writeReviewAndUpdateRegistry } from '../src/utils/write-rp-review'
 
 dotenv.config()
@@ -91,11 +92,7 @@ async function processIssue(issueJson: string) {
         rpcUrl as string,
         issueData.protocol_documentation,
         issueData.audits,
-        issueData.additional_contract_information.selected.includes(
-            'Is the rate provider reporting a value other than token yield?',
-        )
-            ? { isMarketRate: true }
-            : undefined,
+        extractIssueWarnings(issueData.additional_contract_information.selected),
     )
 
     writeCloseReviewOutputs(warnings)

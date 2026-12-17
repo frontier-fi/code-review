@@ -7,17 +7,16 @@ import RateProviderDataService from '../app'
 import { template } from './template'
 import { Chain } from 'viem/chains'
 
-import {
-    runRateProviderChecks,
-    renderSecurityChecks,
-    hasUnverifiedContracts,
-    hasOracle,
-    hasDonationRisk,
-    hasEoaUpgradeable,
-    SecurityCheckResults,
-} from '../checks'
+import { runRateProviderChecks, renderSecurityChecks, hasUnverifiedContracts, SecurityCheckResults } from '../checks'
 import { doOnchainCallGetName } from '../utils'
 import { findRateProviderFactory } from './rateProviderFactories'
+import {
+    buildRateProviderWarnings,
+    DONATION_WARNING,
+    EOA_UPGRADEABLE_WARNING,
+    NON_MONOTONIC_WARNING,
+    RateProviderWarnings,
+} from './warnings'
 
 const fs = require('fs')
 
@@ -25,10 +24,6 @@ const fs = require('fs')
 const chainNameToRegistryKey: { [key: string]: string } = {
     'Arbitrum One': 'arbitrum',
     mainnet: 'ethereum',
-}
-
-type RateProviderWarnings = {
-    isMarketRate: boolean
 }
 
 export async function writeReviewAndUpdateRegistry(
@@ -69,14 +64,10 @@ export async function writeReviewAndUpdateRegistry(
         console.warn(`Automated security checks failed: ${securityChecksFailure}`)
     }
     const unverifiedInCallPath = securityChecks ? hasUnverifiedContracts(securityChecks) : false
-    const isMarketRate = !!warnings?.isMarketRate || (securityChecks ? hasOracle(securityChecks) : false)
-    const isDonationSusceptible = securityChecks ? hasDonationRisk(securityChecks) : false
-    const isEoaUpgradeable = securityChecks ? hasEoaUpgradeable(securityChecks) : false
-    const registryWarnings = [
-        ...(isMarketRate ? ['market-rate'] : []),
-        ...(isDonationSusceptible ? ['donation'] : []),
-        ...(isEoaUpgradeable ? ['eoaUpgradeable'] : []),
-    ]
+    const registryWarnings = buildRateProviderWarnings(warnings, securityChecks)
+    const isNonMonotonic = registryWarnings.includes(NON_MONOTONIC_WARNING)
+    const isDonationSusceptible = registryWarnings.includes(DONATION_WARNING)
+    const isEoaUpgradeable = registryWarnings.includes(EOA_UPGRADEABLE_WARNING)
 
     //const [{ ContractName }] = await service.getContractInfo([rateProviderAsset])
     const contractName = await doOnchainCallGetName(rateProviderAsset, network, rpcUrl)
@@ -90,6 +81,7 @@ export async function writeReviewAndUpdateRegistry(
         hasUpgradeableElements: `${upgradeData.filter((contract) => contract.address !== rateProviderAddress).length > 0 ? 'x' : ' '}`,
         isDonationSusceptible: `${isDonationSusceptible ? 'x' : ' '}`,
         isEoaUpgradeable: `${isEoaUpgradeable ? 'x' : ' '}`,
+        isNonMonotonic: `${isNonMonotonic ? 'x' : ' '}`,
         isUsable: `${hasInterfaceImplemented && rateInfo.scale18 && !unverifiedInCallPath ? 'USABLE' : 'UNUSABLE'}`,
     }
 
@@ -113,6 +105,7 @@ export async function writeReviewAndUpdateRegistry(
         .replace('{{hasUpgradeableElements}}', templateData.hasUpgradeableElements)
         .replace('{{isEoaUpgradeable}}', templateData.isEoaUpgradeable)
         .replace('{{isDonationSusceptible}}', templateData.isDonationSusceptible)
+        .replace('{{isNonMonotonic}}', templateData.isNonMonotonic)
         .replace('{{isUsable}}', templateData.isUsable)
         .replace('{{tenderlySimUrl}}', tenderlysimUrl)
         .replace('{{securityChecks}}', () => renderSecurityChecks(service.chain, securityChecks, securityChecksFailure))
