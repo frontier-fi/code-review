@@ -4928,6 +4928,17 @@
       ],
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
+    },
+    "0xed8FeABA4C7DC263b243cCADF16987217f2F40DD": {
+      "asset": "0x1111b3ded9f1fe1801ad4ebef8e2788183a24111",
+      "name": "DynamicEURWRateProvider",
+      "summary": "safe",
+      "review": "./DynamicEURWRateProviderReviewc3a6.md",
+      "warnings": [
+        "market-rate"
+      ],
+      "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
+      "upgradeableComponents": []
     }
   }
 }
