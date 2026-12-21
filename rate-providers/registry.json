@@ -1182,7 +1182,9 @@
       "name": "YoVaultETHRateProvider",
       "summary": "safe",
       "review": "./YoVaultETHRateProviderReview3d7a.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -1196,7 +1198,9 @@
       "name": "YoVaultBTCRateProvider",
       "summary": "safe",
       "review": "./YoVaultBTCRateProviderReviewfbc3.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -1214,7 +1218,9 @@
       "name": "YoVaultUSDRateProvider",
       "summary": "safe",
       "review": "./YoVaultUSDRateProviderReview53ea.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -1291,7 +1297,9 @@
       "name": "EmberHilbertBTCRateProvider",
       "summary": "safe",
       "review": "./EmberHilbertBTCRateProviderReview4689.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -1360,7 +1368,9 @@
       "name": "SyrupUSDCRateProvider",
       "summary": "safe",
       "review": "./SyrupUSDCRateProviderReview827b.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0x0A973B6DB16C2ded41dC91691Cc347BEb0e2442B",
       "upgradeableComponents": []
     },
@@ -1584,7 +1594,9 @@
       "name": "ERC4626RateProvider",
       "summary": "safe",
       "review": "./TokemakRateProvider.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": []
     },
@@ -1874,7 +1886,9 @@
       "name": "WusdnBalancerAdaptor",
       "summary": "safe",
       "review": "./SmardexRateProvider.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -1949,7 +1963,9 @@
       "name": "StakedinfiniFiUSDRateProvider",
       "summary": "safe",
       "review": "./StakedinfiniFiUSDRateProviderReview1949.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0xFC541f8d8c5e907E236C8931F0Df9F58e0C259Ec",
       "upgradeableComponents": []
     },
@@ -1958,7 +1974,9 @@
       "name": "Hyperwave hwHLP Rate Provider",
       "summary": "safe",
       "review": "./ChainLinkRateProvider.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0x1311Fbc9F60359639174c1e7cC2032DbDb5Cc4d1",
       "upgradeableComponents": []
     },
@@ -1981,7 +1999,9 @@
       "name": "AarnaatvUSDCRateProvider",
       "summary": "safe",
       "review": "./AarnaatvUSDCRateProviderReview573f.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "",
       "upgradeableComponents": [
         {
@@ -2307,7 +2327,9 @@
       "name": "StakedUSDatRateProvider",
       "summary": "safe",
       "review": "./StakedUSDatRateProviderReview3b4d.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0xFC541f8d8c5e907E236C8931F0Df9F58e0C259Ec",
       "upgradeableComponents": [
         {
@@ -2389,7 +2411,9 @@
       "name": "USPYieldOptimizedStablecoinRateProvider",
       "summary": "safe",
       "review": "./USPYieldOptimizedStablecoinRateProviderReview35b8.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0x1311Fbc9F60359639174c1e7cC2032DbDb5Cc4d1",
       "upgradeableComponents": [
         {
@@ -2403,7 +2427,9 @@
       "name": "MoriniStockMarketTRBasisTradeVaultRateProvider",
       "summary": "safe",
       "review": "./MoriniStockMarketTRBasisTradeVaultRateProviderRevieweef9.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0x1311Fbc9F60359639174c1e7cC2032DbDb5Cc4d1",
       "upgradeableComponents": [
         {
@@ -2493,7 +2519,9 @@
       "name": "USD3RateProvider",
       "summary": "safe",
       "review": "./USD3RateProviderReviewb652.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0xFC541f8d8c5e907E236C8931F0Df9F58e0C259Ec",
       "upgradeableComponents": [
         {
@@ -4710,7 +4738,9 @@
       "name": "WrappedAaveMonadsyrupUSDCRateProvider",
       "summary": "safe",
       "review": "./WrappedAaveMonadsyrupUSDCRateProviderReviewa4c9.md",
-      "warnings": [],
+      "warnings": [
+        "non-monotonic"
+      ],
       "factory": "0x8942C1e1e0D48E14EFBa4cc48d2E3584116e367f",
       "upgradeableComponents": [
         {
