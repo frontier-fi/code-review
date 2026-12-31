@@ -2,7 +2,7 @@
 
 ## Details
 - Deployed at:
-    - [Base:0xe1844685f055693A77F568cE679c61C12B33FA51](https://basescan.org/address/0xe1844685f055693A77F568cE679c61C12B33FA51)
+    - [Base:0x2768f87B8b7AdC82B873e38af0a3209643788Ac6](https://basescan.org/address/0x2768f87B8b7AdC82B873e38af0a3209643788Ac6)
 
 ## Context
 Custom rate provider for cbBTC. It references other pools on chain and has price move protection.

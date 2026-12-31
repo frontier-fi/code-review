@@ -1397,7 +1397,7 @@
       "factory": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84",
       "upgradeableComponents": []
     },
-    "0xe1844685f055693A77F568cE679c61C12B33FA51": {
+    "0x2768f87B8b7AdC82B873e38af0a3209643788Ac6": {
       "asset": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
       "name": "CoinbaseWrappedBTCRateProvider",
       "summary": "safe",
